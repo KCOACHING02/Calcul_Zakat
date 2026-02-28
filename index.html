@@ -5,53 +5,85 @@
   <title>Calculateur de Zakat</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 40px;
-      background-color: #f9f9f9;
-      color: #333;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f2ef;
+      color: #3a2c27;
     }
-    h1 {
-      color: #b38b00;
+    header {
+      background: linear-gradient(135deg, #c5a880, #8c6d4f);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 5px solid #d4af37;
     }
-    .section {
-      margin-bottom: 20px;
-      padding: 15px;
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
       background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #8c6d4f;
+      margin-bottom: 15px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
     }
     label {
       display: block;
-      margin-top: 10px;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #3a2c27;
     }
     input {
-      width: 200px;
-      padding: 5px;
+      width: 100%;
+      padding: 10px;
       margin-top: 5px;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      background: #fdfdfd;
     }
     button {
-      margin-top: 15px;
-      padding: 10px 20px;
-      background: #b38b00;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #d4af37;
       color: #fff;
       border: none;
-      border-radius: 5px;
+      border-radius: 8px;
+      font-size: 1em;
       cursor: pointer;
+      transition: background 0.3s ease;
     }
     button:hover {
-      background: #8c6d00;
+      background: #b38b00;
     }
     .result {
-      margin-top: 20px;
+      margin-top: 25px;
+      padding: 15px;
+      background: #f9f4ef;
+      border-left: 5px solid #d4af37;
+      border-radius: 8px;
       font-weight: bold;
       color: #006600;
     }
   </style>
 </head>
 <body>
-  <h1>Calculateur de Zakat</h1>
+  <header>
+    <h1>Calculateur de Zakat</h1>
+  </header>
 
-  <div class="section">
+  <div class="container">
     <h2>Définitions des champs</h2>
     <ul>
       <li><strong>Biens (patrimoine)</strong> : argent liquide, comptes bancaires, épargne, or/argent, marchandises.</li>
@@ -59,9 +91,7 @@
       <li><strong>Prix de l’or</strong> : prix actuel du gramme d’or en monnaie locale.</li>
       <li><strong>Nisab</strong> : seuil minimum (85 g d’or). Si votre patrimoine net est supérieur, la zakat est due.</li>
     </ul>
-  </div>
 
-  <div class="section">
     <label for="biens">Biens (patrimoine total en €) :</label>
     <input type="number" id="biens" placeholder="Ex: 10000">
 
