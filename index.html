@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculateur de Zakat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      color: #b38b00;
+    }
+    .section {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 200px;
+      padding: 5px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #b38b00;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #8c6d00;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #006600;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calculateur de Zakat</h1>
+
+  <div class="section">
+    <h2>Définitions des champs</h2>
+    <ul>
+      <li><strong>Biens (patrimoine)</strong> : argent liquide, comptes bancaires, épargne, or/argent, marchandises.</li>
+      <li><strong>Dettes exigibles</strong> : dettes à court terme à rembourser (crédits, factures).</li>
+      <li><strong>Prix de l’or</strong> : prix actuel du gramme d’or en monnaie locale.</li>
+      <li><strong>Nisab</strong> : seuil minimum (85 g d’or). Si votre patrimoine net est supérieur, la zakat est due.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <label for="biens">Biens (patrimoine total en €) :</label>
+    <input type="number" id="biens" placeholder="Ex: 10000">
+
+    <label for="dettes">Dettes exigibles (en €) :</label>
+    <input type="number" id="dettes" placeholder="Ex: 2000">
+
+    <label for="prix_or">Prix actuel du gramme d'or (en €) :</label>
+    <input type="number" id="prix_or" placeholder="Ex: 60">
+
+    <button onclick="calculerZakat()">Calculer la Zakat</button>
+
+    <div class="result" id="resultat"></div>
+  </div>
+
+  <script>
+    function calculerZakat() {
+      const biens = parseFloat(document.getElementById('biens').value) || 0;
+      const dettes = parseFloat(document.getElementById('dettes').value) || 0;
+      const prix_or = parseFloat(document.getElementById('prix_or').value) || 0;
+
+      const nisab = 85 * prix_or;
+      const actif_net = biens - dettes;
+
+      let zakat = 0;
+      if (actif_net >= nisab) {
+        zakat = actif_net * 0.025;
+      }
+
+      document.getElementById('resultat').innerHTML =
+        `Nisab : ${nisab.toFixed(2)} €<br>` +
+        `Actif net : ${actif_net.toFixed(2)} €<br>` +
+        `Montant de la zakat due : ${zakat.toFixed(2)} €`;
+    }
+  </script>
+</body>
+</html>
